@@ -1,3 +1,27 @@
+# Resonance 0.13 — app themes
+
+Settings > Appearance now has five app palettes: Studio, Midnight, Plum, Ember and Monochrome. Each supports dark and light interface mode. Choosing a palette sets its suggested accent colour, which can be changed afterwards. Existing stack material, LCD colour and display options remain independent; theme, mode and accent are saved on this computer. Reset appearance restores defaults.
+
+## Validation
+
+All 22 automated tests passed. Browser review checked palette switching, the light variant, custom-colour controls, and that the selected theme and mode persist after reload. The browser used a mock desktop bridge; the packaged Electron application still needs checking on Windows.
+
+Extract into a new folder and run Start-Resonance.bat on Windows. The first start installs dependencies.
+
+# Resonance 0.12 — working decks and on-device controls
+
+- The 2000s system has two virtual cassette slots. Click a cassette window to choose an album, then click Play A or Play B. Playing A continues to B after A finishes when B is loaded. Eject clears a slot.
+- The vintage transport has five virtual CD slots with the same load, play and eject actions. Loaded slots play in order, skipping empty slots. These are ways to arrange local album tracks; they do not read physical tapes or discs. Slot choices are saved on this computer. When a deck is started, shuffle and repeat are turned off so the deck plays in order; they can be turned back on manually.
+- Drag the display dimmer on the receiver, turntable or Hi-Fi, or use its arrow keys. Brightness is saved and changes the display only. The receiver volume knob follows changes made by the bottom player and full-screen controls and can be dragged or controlled with arrow keys.
+- Sound toggles the equalizer open and closed. The full-screen control bar has Hide controls and a Show controls button for bringing it back.
+- Navigation icons and the top handle are centred. Toolbars wrap on narrower windows, scrolling is less prominent, and hardware labels use typefaces appropriate to their system. Content can still scroll when it cannot fit.
+
+## Validation
+
+22 automated tests passed, including ordered album slots and repeated albums. Browser testing with a mock desktop bridge and short audio files confirmed cassette A-to-B and CD 1-to-2 automatic advancement, slot persistence and ejection, on-device volume and brightness controls, Sound toggling, and hiding/restoring the full-screen bar. Native Windows Electron playback, physical devices and full-screen behavior still require testing on the target machine.
+
+Extract into a new folder and run Start-Resonance.bat on Windows. The first start installs dependencies.
+
 # Resonance 0.11 — moving Cover Flow and media cabinets
 
 - In Audio Stack, click the CD cabinet beneath the vintage or 2000s system, or the vinyl cabinet beneath the turntable, to open Cover Flow. The cabinet graphics are decorative representations of a collection.

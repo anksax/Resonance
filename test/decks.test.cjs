@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');const {plan,slotAt}=require('../app/decks.js');
+test('album slots make an ordered queue and skip unloaded or missing albums',()=>{const albums=[{key:'a',tracks:[{id:'a1'},{id:'a2'}]},{key:'b',tracks:[{id:'b1'}]}];const q=plan(albums,['a',null,'b','missing']);assert.deepEqual(q.ids,['a1','a2','b1']);assert.equal(slotAt(q.ranges,1),0);assert.equal(slotAt(q.ranges,2),2);assert.equal(slotAt(q.ranges,3),null);});
+test('the same album may be loaded into more than one slot',()=>{const q=plan([{key:'a',tracks:[{id:'one'}]}],['a','a']);assert.deepEqual(q.ids,['one','one']);assert.equal(slotAt(q.ranges,1),1);});

@@ -7,11 +7,11 @@ if errorlevel 1 (
  pause
  exit /b 1
 )
-if not exist node_modules\.resonance-0.11 (
- echo Preparing Resonance 0.11 dependencies...
+if not exist node_modules\.resonance-0.13 (
+ echo Preparing Resonance 0.13 dependencies...
  call npm ci
  if errorlevel 1 goto failed
- echo ready>node_modules\.resonance-0.11
+ echo ready>node_modules\.resonance-0.13
 )
 if not exist node_modules\electron\dist\electron.exe (
  echo Downloading the Electron desktop runtime. First launch needs internet.
