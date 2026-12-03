@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Resonance — Local music, thoughtfully organised">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111417"/>
+      <stop offset="55%" stop-color="#181c20"/>
+      <stop offset="100%" stop-color="#101316"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9bcab1"/>
+      <stop offset="50%" stop-color="#91e3b9"/>
+      <stop offset="100%" stop-color="#91b9ef"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#2c4a3e" stop-opacity="0.35"/>
+      <stop offset="65%" stop-color="#9bcab1" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#c6f5dc" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#9bcab1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#9bcab1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="16" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="15" fill="none" stroke="#2c333a" stroke-width="1.5"/>
+
+  <!-- Subtle studio rack hairline -->
+  <line x1="56" y1="54" x2="1144" y2="54" stroke="#262c33" stroke-width="1"/>
+  <line x1="56" y1="266" x2="1144" y2="266" stroke="#262c33" stroke-width="1"/>
+
+  <!-- Top chassis label -->
+  <circle cx="66" cy="34" r="4.5" fill="#91e3b9"/>
+  <text x="82" y="38" fill="#8b96a0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2.2">RESONANCE AUDIO WORKSTATION · v0.13.0</text>
+  <text x="1144" y="38" text-anchor="end" fill="#6f7a85" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.6">FLAC · MP3 · WAV · M4A · OGG · OPUS</text>
+
+  <!-- Left brand block -->
+  <text x="64" y="142" fill="#f3f6f8" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1">Resonance</text>
+  <rect x="64" y="158" width="96" height="3.5" rx="2" fill="url(#accentGrad)"/>
+  <text x="64" y="192" fill="#b7c2cc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="400">Local music, thoughtfully organised.</text>
+  <text x="64" y="224" fill="#818d98" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5">Tactile hi-fi audio stack · 8192-pt FFT spectrum · 5-band Web Audio EQ · Cover Flow</text>
+
+  <!-- Right VFD Spectrum Analyser Bezel -->
+  <rect x="752" y="82" width="388" height="156" rx="10" fill="#0b0e11" stroke="#2e373f" stroke-width="1.5"/>
+  <rect x="760" y="90" width="372" height="140" rx="6" fill="#0d1314" stroke="#1b2625" stroke-width="1"/>
+
+  <!-- VFD grid lines -->
+  <line x1="772" y1="125" x2="1120" y2="125" stroke="#162220" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="772" y1="158" x2="1120" y2="158" stroke="#162220" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="772" y1="191" x2="1120" y2="191" stroke="#162220" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- VFD header text -->
+  <text x="774" y="108" fill="#91e3b9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="1.4">SA-05 SPECTRUM · 8192-PT FFT</text>
+  <text x="1118" y="108" text-anchor="end" fill="#6ca88b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">24-BIT / 96 kHz</text>
+
+  <!-- Spectrum bars -->
+  <g fill="url(#barGrad)">
+    <rect x="776" y="168" width="9" height="44" rx="2"/>
+    <rect x="790" y="148" width="9" height="64" rx="2"/>
+    <rect x="804" y="132" width="9" height="80" rx="2"/>
+    <rect x="818" y="122" width="9" height="90" rx="2"/>
+    <rect x="832" y="136" width="9" height="76" rx="2"/>
+    <rect x="846" y="152" width="9" height="60" rx="2"/>
+    <rect x="860" y="142" width="9" height="70" rx="2"/>
+    <rect x="874" y="126" width="9" height="86" rx="2"/>
+    <rect x="888" y="118" width="9" height="94" rx="2"/>
+    <rect x="902" y="130" width="9" height="82" rx="2"/>
+    <rect x="916" y="146" width="9" height="66" rx="2"/>
+    <rect x="930" y="158" width="9" height="54" rx="2"/>
+    <rect x="944" y="140" width="9" height="72" rx="2"/>
+    <rect x="958" y="128" width="9" height="84" rx="2"/>
+    <rect x="972" y="134" width="9" height="78" rx="2"/>
+    <rect x="986" y="150" width="9" height="62" rx="2"/>
+    <rect x="1000" y="164" width="9" height="48" rx="2"/>
+    <rect x="1014" y="154" width="9" height="58" rx="2"/>
+    <rect x="1028" y="144" width="9" height="68" rx="2"/>
+    <rect x="1042" y="160" width="9" height="52" rx="2"/>
+    <rect x="1056" y="172" width="9" height="40" rx="2"/>
+    <rect x="1070" y="180" width="9" height="32" rx="2"/>
+    <rect x="1084" y="188" width="9" height="24" rx="2"/>
+    <rect x="1098" y="194" width="9" height="18" rx="2"/>
+    <rect x="1112" y="198" width="9" height="14" rx="2"/>
+  </g>
+
+  <!-- Frequency scale -->
+  <text x="776" y="224" fill="#5e766b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">20 Hz</text>
+  <text x="862" y="224" fill="#5e766b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">250 Hz</text>
+  <text x="950" y="224" fill="#5e766b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">1 kHz</text>
+  <text x="1032" y="224" fill="#5e766b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">4 kHz</text>
+  <text x="1120" y="224" text-anchor="end" fill="#5e766b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">20 kHz</text>
+
+  <!-- Bottom footer tags -->
+  <text x="64" y="294" fill="#6f7a85" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.2">ELECTRON 45 · WORKER-THREAD SCANNER · ZERO-CLOUD LOCAL LIBRARY · MIT LICENSE</text>
+  <text x="1136" y="294" text-anchor="end" fill="#9bcab1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.2">TT-01 · SA-05 · RX-03 · FT-01 · 2000s HI-FI</text>
+</svg>
