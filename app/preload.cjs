@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('desktop',{openFiles:()=>ipcRenderer.invoke('files'),cancelScan:()=>ipcRenderer.invoke('cancel-scan'),artistPhoto:name=>ipcRenderer.invoke('artist-photo',name),library:()=>ipcRenderer.invoke('library'),import:()=>ipcRenderer.invoke('import'),rescan:()=>ipcRenderer.invoke('rescan'),save:p=>ipcRenderer.invoke('preferences',p),export:ids=>ipcRenderer.invoke('export',ids),onProgress:fn=>ipcRenderer.on('scan-progress',(_e,p)=>fn(p))});

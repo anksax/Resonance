@@ -1,0 +1,102 @@
+## New in 0.4
+
+- A turntable with a spinning record and moving tonearm that follow playback; the platter and transport buttons control playback.
+- Receiver volume is adjusted directly on the knob: drag vertically, or focus it and use the arrow keys. The bottom player retains its own volume control.
+- The existing live spectrum and five EQ faders remain on the equalizer component.
+- Artist pages have an optional **Load artist photo** button. This sends the artist name to MusicBrainz, then follows its Wikidata link to a Wikimedia Commons photo if an unambiguous exact match is found. It requires internet; ambiguous matches and unavailable images fall back gracefully. Results are cached in memory for the session. Photo attribution/terms can be found on Wikimedia Commons. This is a direct integration, not the MusicBrainz Picard plugin.
+- Library scanning, pagination and source-quality indicators from 0.3 are retained.
+
+# Resonance 0.4 — local player and Audio Stack
+
+An original desktop FLAC/MP3 player. This update prioritises responsive folder scanning, direct local playback, and a 2000s hi-fi-inspired Audio Stack screen. Layout inspiration: Nuclear. No MusicBee/Nuclear application code or assets are bundled.
+
+## Windows: start here
+
+1. Close the earlier Resonance window. If it is frozen, end Resonance/Electron in Task Manager.
+2. Extract this ZIP into a **new folder**. Do not copy the old node_modules folder.
+3. Install Node.js 24 LTS from https://nodejs.org if needed.
+4. Double-click **Start-Resonance.bat**. The launcher installs the smaller dependency set and explicitly downloads Electron on first launch. Leave that terminal open. Setup needs internet; library playback is local.
+5. Click **Open files** and choose one or several FLAC/MP3 files. The selected files are indexed and playback starts. This is the quickest first playback check.
+6. Choose **Audio Stack** in the sidebar for the hardware-style screen.
+7. Add your full library using **Add music folder**. Watch the progress bar; Cancel stops the scan. Use Rescan folders after adding or retagging music.
+
+The existing library and playlists are migrated automatically from the prior user-data location. No original audio files are changed or deleted. A cancelled scan discards that scan's new results and retains the previous in-memory library. The last fully written on-disk index is retained across restart.
+
+If startup still fails, copy the terminal error. “Downloading Electron binary...” is a runtime download step, not a music scan. Do not use `npm audit fix --force` as a playback troubleshooting step.
+
+## What changed for speed
+
+- Folder enumeration and metadata parsing run in a worker thread, outside Electron's main process event loop.
+- Scans no longer request full-file duration analysis or load embedded artwork while indexing. Some durations remain unknown until playback loads the file.
+- Artwork is extracted by a separate worker, on demand for visible covers, with a bounded cache. Embedded images over 8 MiB are skipped.
+- Scan progress reports discovery, tag reading, file counts and saving; cancellation is available.
+- Track and album lookups are cached. Artist counts use one pass through the result set, rather than one full scan per artist.
+- Track/artist pages contain at most 80 items; album pages contain at most 48 cards. Search is debounced 180 ms, and artist suggestions are capped at 80.
+- Queue rendering is limited to 80 entries around the current track. Playback still traverses the full queue; the full queue is not rendered at once.
+- Likes and playlist changes save a small preferences file instead of serialising the entire library.
+- The index remains JSON-backed; startup and final index transfer still load the full library. SQLite, incremental IPC and automatic folder watching are future work.
+
+## Audio Stack
+
+Three components appear in one view:
+
+**SA-05 analyser / equalizer:** live spectrum from the decoded audio, five working EQ bands at 60 Hz, 250 Hz, 1 kHz, 4 kHz and 12 kHz, ±12 dB sliders, and Flat reset. Spectrum drawing runs only while this view is active and playback is running, at approximately 30 fps. EQ boosts can clip; use flat or cuts when needed.
+
+**RX-03 receiver:** track, artist, album, transport state, elapsed/total time, source format badges and engine sample rate. Master volume is adjustable with the slider underneath the decorative knob. Shuffle, repeat and EQ buttons are connected to playback.
+
+**FT-01 transport:** Open/Load, previous, play/pause, stop and next. These control the same player as the bottom bar.
+
+Source indicators use parsed metadata:
+
+| Example source | Indicators |
+| --- | --- |
+| FLAC, 24-bit / 96 kHz, stereo | FLAC · LOSSLESS · HI-RES · 24 BIT · 96 kHz · bitrate · STEREO |
+| FLAC, 16-bit / 44.1 kHz, stereo | FLAC · LOSSLESS · CD-SPEC · 16 BIT · 44.1 kHz · bitrate · STEREO |
+| MP3, 320 kbps / 44.1 kHz, stereo | MP3 · LOSSY · 44.1 kHz · 320 kbps · STEREO |
+
+HI-RES in this app means a lossless source with bit depth above 16 and sample rate above 48 kHz. CD-SPEC describes 16-bit/44.1 kHz source parameters, not proof of CD provenance. Lossless describes encoding, not proof that a file was never transcoded from lossy audio. Missing metadata is omitted. MP3 decoded sample depth is not presented as a source-quality badge. Channel count does not imply a verified speaker layout or surround codec.
+
+No Dolby, DTS or other decoder badges are invented. ENGINE is the Web Audio processing sample rate, not an independently measured DAC output rate. Audio uses the system mixer; no bit-perfect, WASAPI exclusive or ASIO mode is implemented.
+
+## Library features retained
+
+- Albums and artist discographies, guest appearances and tagged singles/EPs.
+- Artist Mix: Any combines selected catalogues; All finds tracks crediting all selected artists.
+- Saved artist groups, text search, likes, named playlists and M3U8 export.
+- Album grouping by Album Artist + album + year; numeric disc and track sorting.
+- Back/forward navigation; compact Nuclear-inspired sidebar, central library, queue and bottom transport.
+
+Multiple artist fields and explicit semicolon / feat. / ft. / featuring separators are recognised. Ampersands and commas are preserved as possible parts of band names. Album Artist metadata should be consistent across an album.
+
+Playlist + creates a playlist. A track's ⋯ button adds it to a new or existing playlist by name. Individual playlist-entry removal is not implemented yet. Queue entries can be moved and removed. Saving an existing artist-group name replaces its selection.
+
+## Dependencies and the npm warnings
+
+The old rimraf, inflight, glob and boolean warnings originated in the installer-building toolchain. Electron-builder is no longer installed for normal playback. The 0.3 lockfile contains 25 dependency entries rather than 295; its npm audit reported **0 known vulnerabilities at the time of testing**. This is a point-in-time result, not a security guarantee.
+
+Installer tooling is fetched only by the optional Build-Windows.bat / `npm run build:win` command. That separate tooling may still emit warnings. The default Start launcher does not need electron-winstaller or its script approval.
+
+## Validation performed
+
+- 13 automated tests pass, including source badges, HTTP byte ranges for seeking, correct partial bytes/MIME/CORS, and worker scanning.
+- A real 30-file WAV scan completed in the worker while the parent event loop continued ticking and received progress events.
+- A synthetic 50,000-track DOM test rendered only 80 track rows; observed first-render time was approximately 171 ms in the test environment. Artist pagination, stack rendering, direct-file playback wiring, badge display, EQ gain binding, Flat reset and Stop were checked. This is not a benchmark of the user's Windows machine or disk.
+- Generated 24-bit/96 kHz FLAC and 320 kbps MP3 samples played in browser QA through the same renderer/Web Audio code. Spectrum activity, advancing playback time, EQ controls, reset and pause were observed. The QA harness mapped media URLs to local HTTP samples; it did not test Electron's custom media scheme end to end.
+- The Electron media handler has unit coverage for ranges and CORS, and now registers its custom scheme with `corsEnabled: true`.
+- Native Windows startup, actual speaker/DAC output and installer execution still need verification on Windows. Browser tests cannot establish Windows-specific playback or performance.
+
+## Remaining limits
+
+No streaming service, cloud sync, tag editor, ReplayGain, guaranteed gapless playback, lyrics service, automatic folder watcher or exclusive output. The app scans WAV, M4A, Ogg and Opus too, but actual decoding depends on codec support. Extremely large libraries can still incur initial index load/transfer costs. Corrupt or slow-to-read files can stall the worker; Cancel is available. Missing files are retained in the index, and duplicate editions sharing the same album grouping fields can merge. Queue, volume and EQ settings reset on restart.
+
+## Development
+
+```
+npm ci
+npm test
+npm start
+```
+
+Optional installer build on Windows: `npm run build:win` (downloads additional build tooling). No compiled installer is included.
+
+Application code is MIT; see LICENSE. Dependencies retain their own licenses. Project source: Electron host and sandboxed preload, background scanner/artwork workers, range-aware local media handler, and an HTML/CSS/JavaScript interface. No songs are included.

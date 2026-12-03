@@ -1,0 +1,2 @@
+const {parentPort}=require('node:worker_threads');
+let parser;parentPort.on('message',async ({id,file})=>{try{parser ||= await import('music-metadata');const m=await parser.parseFile(file,{duration:false});const p=m.common.picture?.find(p=>/^image\/(jpeg|png|webp)$/.test(p.format)&&p.data.length<8*1024*1024);parentPort.postMessage({id,picture:p||null});}catch{parentPort.postMessage({id,picture:null});}});

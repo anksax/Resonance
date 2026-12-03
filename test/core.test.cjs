@@ -1,0 +1,12 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const {artists,filterTracks,albums,trackFromMetadata}=require('../app/core.cjs');
+const t=(id,people,albumArtist='Drake',disc=1,track=1)=>({id,title:'Song '+id,artists:people,albumArtist,album:'Views',year:2016,disc,track,genre:['Hip-hop']});
+const tracks=[t('solo',['Drake']),t('collab',['Drake','PARTYNEXTDOOR']),t('other',['The Weeknd'],'The Weeknd')];
+test('ANY combines catalogues; ALL finds collaborations',()=>{assert.equal(filterTracks(tracks,{selected:['Drake','PARTYNEXTDOOR'],mode:'any'}).length,2);assert.deepEqual(filterTracks(tracks,{selected:['Drake','PARTYNEXTDOOR'],mode:'all'}).map(t=>t.id),['collab']);});
+test('artist selection is exact and case insensitive',()=>assert.equal(filterTracks(tracks,{selected:['DRAKE']}).length,2));
+test('search terms combine across title and genre',()=>assert.equal(filterTracks(tracks,{query:'collab hip-hop'}).length,1));
+test('featured artist does not split album; distinct album artist does',()=>{const a=albums(tracks);assert.equal(a.length,2);assert.equal(a.find(a=>a.artist==='Drake').tracks.length,2);});
+test('disc and track order is numeric',()=>assert.deepEqual(albums([t('b',['Drake'],'Drake',2,1),t('a',['Drake'],'Drake',1,10)])[0].tracks.map(t=>t.id),['a','b']));
+test('does not split band names on ampersands or commas',()=>assert.deepEqual(artists({artist:'Earth, Wind & Fire'}),['Earth, Wind & Fire']));
+test('splits explicit semicolon and featuring credits',()=>assert.deepEqual(artists({artist:'Drake; PARTYNEXTDOOR feat. Rihanna'}),['Drake','PARTYNEXTDOOR','Rihanna']));
+test('liked filter composes with artist filtering',()=>assert.equal(filterTracks(tracks,{selected:['Drake'],likedOnly:true,liked:['other']}).length,0));
+test('missing metadata has safe defaults and deterministic identity',()=>{const a=trackFromMetadata('/music/test.flac',{},{mtimeMs:1,size:4});assert.equal(a.title,'test');assert.equal(a.codec,'FLAC');assert.deepEqual(a.artists,['Unknown artist']);assert.equal(a.id,trackFromMetadata('/music/test.flac',{},{mtimeMs:2,size:5}).id);});
