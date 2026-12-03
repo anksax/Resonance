@@ -1,3 +1,20 @@
+# Resonance 0.6 — navigation and listening layout
+
+## What changed
+
+- Six sidebar destinations: Dashboard, Audio Stack, Albums, Artists, All tracks and Liked songs. The sidebar no longer scrolls and can be hidden using the top-left button. Playlists and artist groups live on Dashboard; file import and rescan are in the top bar.
+- Choose Vintage stack, Turntable or 2000s Hi-Fi within Audio Stack. The vintage receiver sits above its equalizer and transport. The reference photos informed the turntable's dark finish and the black component-style stack; these are original CSS illustrations.
+- The unused receiver EQ PANEL button was removed. The global EQ and output/profile panels use non-modal dialogs, so the rest of the player remains usable. Device discovery is performed when you choose Refresh devices; EQ profiles are created and applied manually.
+- The bottom playback controls are centered; the current cover is larger. Click its thumbnail to expand the artwork; click the X to collapse it.
+- Lyrics appear beneath the active listening system, or beneath the queue in the library views. On each track change the player checks for a same-name local LRC file, then automatically requests lyrics from LRCLIB if no local file exists. This online request sends the artist, track, and when available album and duration; matches can be missing or incorrect. Synced lyrics follow the current time.
+- Artist pictures load automatically on artist pages and for visible artist cards. A serial queue and the MusicBrainz service's rate limits prevent bulk requests from overwhelming the app. The lookup uses MusicBrainz and related Wikidata / Wikimedia Commons entries; ambiguous names, unavailable images and network failures use the existing fallback artwork. Artist names are sent online; audio files are not uploaded.
+
+## Validation
+
+13 automated core tests pass. Browser checks exercised the six-item navigation, selection between systems, receiver ordering, and the ability to navigate while Output & EQ remains open. A DOM integration check exercised local-to-online lyrics fallback, automatic artist-photo request wiring, system selection, nonmodal settings, and album-art expand/collapse using mocked services. The previous FLAC/MP3 browser playback checks still apply to the unchanged audio engine.
+
+Native Windows playback, real output-device selection, live MusicBrainz artist photos, and live LRCLIB responses were not verified here. Actual artist photos and lyrics require internet and depend on metadata and service availability. This is a source release, not a prebuilt installer.
+
 # Resonance 0.5 — independent systems, lyrics and output profiles
 
 ## New in 0.5
