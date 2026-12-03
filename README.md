@@ -1,3 +1,25 @@
+# Resonance 0.5 — independent systems, lyrics and output profiles
+
+## New in 0.5
+
+- Three selectable views: **Vinyl** (moving platter, tonearm and current album sleeve), **Audio Stack** (spectrum, EQ, receiver and transport) and **2000s Hi-Fi** (separate silver compact system and speakers with working transport buttons).
+- Collapse/reopen the sidebar with the top-left menu button; navigation labels are larger and vertically aligned.
+- Right-click a song or album for Play now, Play next and Add to queue. Song menus also have Like and Add to playlist.
+- **Output & EQ** lists audio output devices that the environment exposes and switches the Web Audio context when supported. If device names or switching are unavailable, use Windows Sound settings. No automatic headphone detection is claimed.
+- Save, apply and delete user-named five-band EQ profiles, e.g. one for headphones and another for speakers. Values are user-entered, not calibrated manufacturer presets. Output and EQ settings are separate; profile selection is manual.
+- Lyrics: load a same-name `.lrc` file next to the track, or request a match from LRCLIB. Timestamped LRC lines follow playback; plain text is also displayed. Online lookup sends track title and artist (plus album and duration when available) to LRCLIB and may return no result or an incorrect match.
+
+## Using the new controls
+
+1. Choose Vinyl, Audio Stack or 2000s Hi-Fi in the sidebar. Click the menu button in the upper-left corner to hide or restore it.
+2. Click **Output & EQ**, refresh devices and choose an output when available. To create a profile, adjust the EQ, enter a name and click Save current EQ. Later choose the profile and click Apply profile.
+3. Right-click a song row or album cover to open its queue menu.
+4. Play a track and click **Lyrics**. Choose Load local .lrc or Find online.
+
+## Validation and limits
+
+The 13 existing automated tests pass. A synthetic 50,000-track DOM test exercised pagination, individual system views, sidebar toggle, right-click Play next, EQ and stack wiring. The Vinyl and 2000s Hi-Fi views and sidebar toggle were visually checked in a browser with synthetic audio. Native Windows output enumeration/switching, headphone availability, and live LRCLIB results were not verified here; availability depends on system permissions and Electron's AudioContext.setSinkId support. Output selection falls back to Windows settings when unavailable. Local and online lyrics loading were implemented but not tested against a real Windows library. User EQ profiles are stored in local browser storage; they are not tied automatically to a device.
+
 ## New in 0.4
 
 - A turntable with a spinning record and moving tonearm that follow playback; the platter and transport buttons control playback.
@@ -6,7 +28,7 @@
 - Artist pages have an optional **Load artist photo** button. This sends the artist name to MusicBrainz, then follows its Wikidata link to a Wikimedia Commons photo if an unambiguous exact match is found. It requires internet; ambiguous matches and unavailable images fall back gracefully. Results are cached in memory for the session. Photo attribution/terms can be found on Wikimedia Commons. This is a direct integration, not the MusicBrainz Picard plugin.
 - Library scanning, pagination and source-quality indicators from 0.3 are retained.
 
-# Resonance 0.4 — local player and Audio Stack
+# Earlier release notes
 
 An original desktop FLAC/MP3 player. This update prioritises responsive folder scanning, direct local playback, and a 2000s hi-fi-inspired Audio Stack screen. Layout inspiration: Nuclear. No MusicBee/Nuclear application code or assets are bundled.
 
