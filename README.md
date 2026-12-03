@@ -1,3 +1,76 @@
+# Resonance 0.11 — moving Cover Flow and media cabinets
+
+- In Audio Stack, click the CD cabinet beneath the vintage or 2000s system, or the vinyl cabinet beneath the turntable, to open Cover Flow. The cabinet graphics are decorative representations of a collection.
+- Move the mouse across the covers or drag to browse; the covers move smoothly and settle on an album. Arrow buttons, arrow keys and the mouse wheel are also available. Double-click a cover to play that album, or use Play album or a track in the list. Search filters albums and artists.
+- The receiver and the album browser have hardware-style playback controls connected to the actual queue. The vintage transport, turntable, Hi-Fi and fullscreen controls use the same player. The browser also offers shuffle and repeat.
+- The 2000s Hi-Fi grows to fill the fullscreen view with the cabinet below. Its cassette-deck styling is decorative; it does not play or record tapes.
+- The controls use a tactile, studio-inspired metal finish. Reduced-motion preferences disable the opening and carousel animations.
+
+## Validation
+
+All 20 existing automated tests passed. Browser testing with an eight-album synthetic library verified cabinet access, cover dragging, double-click playback, receiver and Hi-Fi track changes, play/pause, and fullscreen layout. The browser used a mock desktop bridge and test audio; real Windows Electron fullscreen, the local file handler, output devices, and real music libraries were not tested here.
+
+Extract the archive into a new folder and run Start-Resonance.bat on Windows. The first start installs dependencies.
+
+# Resonance 0.10 — full screen and Cover Flow
+
+- Choose Full screen in Audio Stack to expand the current system, hide the sidebar and normal miniplayer, and use the compact playback controls. Choose Exit full screen or press Escape. All four Audio Stack views remain available.
+- Open Albums from Audio Stack for Cover Flow. Search albums or artists, use the arrows, arrow keys or mouse wheel to browse, click a cover to select it, then play the album or select a track. Double-clicking a cover also plays its album. Cover art comes from the indexed library.
+- Settings > Appearance > Display brightness adjusts the virtual screens from 25% to 150% and saves the setting. It does not affect the sound.
+- The sidebar collapse button is inside the sidebar. Use the small edge button to reopen it.
+
+## Validation
+
+The automated test suite and interaction checks passed. Browser testing with a synthetic music library verified fullscreen layout, multiple-album navigation, album playback, display brightness, and sidebar collapse and restore. Actual native fullscreen behavior and playback on Windows still need verification on the target computer.
+
+Extract the archive and run Start-Resonance.bat to install dependencies and start the app on Windows.
+
+# Resonance 0.9 — analyser and listening systems
+
+- The spectrum uses an 8192-point FFT and logarithmic frequency bands, improving resolution in the bass range. The adaptive vertical range follows the signal in decibels, with a gradual release and a labelled top/bottom. The fixed range can be selected in Settings > Appearance. This is display scaling only: it never changes volume or EQ. Silent or absent frequencies remain dark; the analyser does not invent bass.
+- Five hardware-style EQ knobs replace generic faders. Drag up/down or use arrow keys; Home/End select the limits. They control the same EQ as the separate EQ panel and saved profiles. Flat resets all bands.
+- Audio Stack has a dedicated Lyrics selection. Lyrics-source settings and local/online behavior remain under Settings.
+- The systems use larger faceplates, bevels, recessed screens, deeper shadows, and player-state lights. The stereo readout is a digital L/R RMS display instead of analogue needles. Green indicates playback, amber indicates pause, and red indicates playback error where available; other on-screen elements are not simulated hardware outputs.
+- FLAC and lossless badges identify codec/encoding, not the subjective quality of the recording. A low-resolution FLAC is still lossless, so the LOSSLESS indicator remains on; HI-RES is omitted unless the configured source-format threshold is met. The app cannot determine whether a FLAC came from a lossy source. MP3 does not show FLAC or LOSSLESS.
+
+## Validation
+
+20 automated tests pass, including bass-bin resolution, quiet and silent signals, adaptive/fixed dB ranges, and format indicators. Browser QA played a generated 60 Hz + 1 kHz test signal, observed distinct low- and mid-frequency peaks and changing dB range, verified a rotary knob changes EQ, and confirmed MP3 shows LOSSY without FLAC/LOSSLESS badges. Dedicated Lyrics mode and layout were checked; online lyrics were unavailable in the test fixture. The previously confirmed browser playback does not constitute an end-to-end test of the Electron file handler or real Windows hardware. Live Windows playback, actual output routing, and online service responses still need checking on the user's system.
+
+# Resonance 0.8 — appearance and compact stereo
+
+## New
+
+- A redesigned 2000s Hi-Fi view inspired by the user's silver compact stereo reference, with speaker grilles, a multi-part chassis, recessed digital screen, a live spectrum display, playback buttons and a working volume knob. Drag the knob vertically or use arrow keys. Sound opens the working equalizer.
+- User-supplied rack-unit references inspired the addition of left/right digital RMS meters to the vintage receiver. They display relative signal level; they are not calibrated physical VU meters.
+- Settings > Appearance: dark/light interface, custom accent colour, brushed graphite/silver/walnut stack finish, six vintage component orders, three display styles, custom display colour, and adaptive visualizer scaling. Options persist in browser storage. Stack finish and order affect the vintage stack; colour/style applies to the receiver and compact-system screens. This is a source-built UI, not a skin for external hardware.
+- Adaptive spectrum scaling follows signal peaks gradually with a floor. It changes the visual meter only; it never changes audio gain or EQ. It can be disabled in Settings.
+- The top bar auto-hides. Move the pointer to the top edge or use Ctrl+K to reveal search; keyboard focus also keeps it visible. Sidebar collapse, queue, output and EQ controls remain on the toolbar. Files, folders and rescan are in Settings > Music library.
+- The artist-mix row appears while search is focused or a search / artist filter is active. The local badge and back/forward buttons are removed.
+
+## Validation
+
+16 existing automated tests pass. DOM interaction checks exercised playback wiring, navigation, mixing, appearance selection and saved mode, LCD colour/style, finish and component order. Browser QA visually inspected the compact stereo and Settings, including light mode; additional contrast fixes followed that inspection. The three earlier rack reference images informed meter styling. No reference photographs are bundled.
+
+Live Windows playback, output-device routing, MusicBrainz and online lyrics remain unverified in this environment. Adaptive scaling has not been measured against a calibrated meter and the Web Audio digital RMS readout does not establish the DAC's signal level.
+
+# Resonance 0.7
+
+## Changes
+
+- Synced lyrics scroll their active line toward the centre of the lyrics view. Plain text lyrics stay stationary. The lyrics display is simplified; Settings contains source choice and manual retry controls.
+- Settings > Lyrics: Local first then online, Local only, Online only or Off. Online use sends artist/title and available album/duration to LRCLIB. Selection persists on this machine.
+- The left navigation now has Playlists, Mashups & Remixes and Settings. Playlists are created and opened from the Playlists view.
+- Clicking bottom album art expands it above the miniplayer and hides the small thumbnail. The Collapse control is outside the artwork.
+- Turntable view has a square, direct-drive deck inspired by the provided reference, with an animated platter, tonearm, playback controls and separate sleeve artwork.
+- Mashups & Remixes are separated from All tracks, but remain playable, queueable and available in album views. Detection uses explicit words (mashup, remix, bootleg, megamix, edit) in tags/title/filename and clearly delimited titles such as `Song A x Song B`. Explicit `Samples: Song A | Song B` comments can supply source names. These are guesses, not audio fingerprinting or verified sample identification.
+- Right-click any track and choose Edit mix details to mark it as a normal track or mix and edit the list of included songs. These corrections are saved in the app's preferences; they do not rewrite audio files.
+- Rescan folders to read filenames and comment metadata into the new index format. Scanning remains in a background worker.
+
+## Validation
+
+16 automated tests pass, including mix markers, title and filename splitting, metadata comments, playback byte ranges, and worker scanning. Browser review covered the square turntable and settings. DOM tests covered playlist/system navigation, mix separation and correction persistence, lyric fallback, output panels and artwork toggle with synthetic tracks. Live LRCLIB and native Windows playback remain unverified; source-song extraction depends on tags and names and may need manual correction.
+
 # Resonance 0.6 — navigation and listening layout
 
 ## What changed

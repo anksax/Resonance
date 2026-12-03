@@ -11,9 +11,9 @@ const {trackFromMetadata}=require('./core.cjs');
  for(const dir of workerData.folders)await walk(dir);
  for(const file of workerData.files||[])files.add(file);
  const addedIds=[];
- for(const file of files){try{const stat=await fs.stat(file),old=prior.get(file);if(!old||old.mtime!==stat.mtimeMs||old.size!==stat.size||old.metadataVersion!==2){
+ for(const file of files){try{const stat=await fs.stat(file),old=prior.get(file);if(!old||old.mtime!==stat.mtimeMs||old.size!==stat.size||old.metadataVersion!==3){
  // Do not walk entire MP3 streams to compute duration or load embedded pictures during indexing.
- const metadata=await parseFile(file,{duration:false,skipCovers:true});const t=trackFromMetadata(file,metadata,stat);t.metadataVersion=2;t.coverMime='lazy';prior.set(file,t);
+ const metadata=await parseFile(file,{duration:false,skipCovers:true});const t=trackFromMetadata(file,metadata,stat);t.metadataVersion=3;t.coverMime='lazy';prior.set(file,t);
  }addedIds.push(prior.get(file).id);}catch(e){errors.push({file,error:e.message});}done++;progress('Reading tags',file);}
  progress('Saving library','',true);const tracks=[...prior.values()];const temp=workerData.indexPath+'.tmp';await fs.writeFile(temp,JSON.stringify(tracks));await fs.rename(temp,workerData.indexPath);
  parentPort.postMessage({type:'done',tracks,errors,addedIds});
